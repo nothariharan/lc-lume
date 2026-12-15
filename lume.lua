@@ -600,11 +600,21 @@ end
 function lume.split(str, sep)
   if not sep then
     return lume.array(str:gmatch("([%S]+)"))
-  else
-    assert(sep ~= "", "empty separator")
-    local psep = patternescape(sep)
-    return lume.array((str..sep):gmatch("(.-)("..psep..")"))
   end
+  assert(sep ~= "", "empty separator")
+  local psep = patternescape(sep)
+  local rtn = {}
+  local start = 1
+  while true do
+    local i = str:find(psep, start)
+    if not i then
+      rtn[#rtn + 1] = str:sub(start)
+      break
+    end
+    rtn[#rtn + 1] = str:sub(start, i - 1)
+    start = i + 1
+  end
+  return rtn
 end
 
 
